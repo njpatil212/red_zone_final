@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "330391822557",
+    "project_id": "safety-alert-app-7d598",
+    "storage_bucket": "safety-alert-app-7d598.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:330391822557:android:ab5bfc2f4c2067fef3fb34",
+        "android_client_info": {
+          "package_name": "com.example.safe_zone"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAmBbXYgd9d8GUQ9mqWXXKHoIBrO3jSjmw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow authenticated users to read all users (for FCM tokens and notifications)
+    match /users/{userId} {
+      // Allow create if user is authenticated
+      allow create: if request.auth != null;
+      
+      // Allow update if user is authenticated and updating their own profile
+      allow update: if request.auth != null && request.auth.uid == userId;
+      
+      // Allow read if user is authenticated (for FCM tokens and notifications)
+      allow get, list: if request.auth != null;
+      
+      // Notifications subcollection rules
+      match /notifications/{notificationId} {
+        // Allow read, list if user is authenticated and accessing their own notifications
+        allow read, list: if request.auth != null && request.auth.uid == userId;
+        
+        // Allow create if user is authenticated (system can write to any user's notifications)
+        allow create: if request.auth != null;
+        
+        // Allow update, delete if user is authenticated and managing their own notifications
+        allow update, delete: if request.auth != null && request.auth.uid == userId;
+      }
+      
+      // Personal contacts subcollection rules
+      match /personal_contacts/{contactId} {
+        // Allow read, list, create, update, delete if user is authenticated and accessing their own contacts
+        allow read, list, create, update, delete: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    
+    // Allow list access to users collection for email lookup (allow unauthenticated for registration)
+    match /users {
+      // Allow list for email queries (both authenticated and unauthenticated for registration)
+      allow list: if true;
+    }
+    
+    // Emergency contacts collection rules
+    match /emergency_contacts/{contactId} {
+      // Allow read, create, update, delete, list if user is authenticated
+      allow read, create, update, delete, list: if request.auth != null;
+    }
+    
+    // Personal contacts collection rules (moved under users collection)
+    // This rule is kept for backward compatibility but should not be used
+    match /personal_contacts/{contactId} {
+      // Deny access to old global personal contacts collection
+      allow read, write, delete: if false;
+    }
+    
+    // Contacts collection rules (used by delete account function)
+    match /contacts/{contactId} {
+      // Allow read, create, update, delete, list if user is authenticated
+      allow read, create, update, delete, list: if request.auth != null;
+    }
+    
+    // Crime report collection rules (singular)
+    match /crime_report/{reportId} {
+      // Allow read, create, update, delete, list if user is authenticated
+      allow read, create, update, delete, list: if request.auth != null;
+    }
+    
+    // Crime reports collection rules (plural - for delete account function)
+    match /crime_reports/{reportId} {
+      // Allow read, create, update, delete, list if user is authenticated
+      allow read, create, update, delete, list: if request.auth != null;
+    }
+    
+    // Blocked users collection rules
+    match /blocked_users/{blockedUserId} {
+      // Allow read, create, update, delete, list if user is authenticated
+      allow read, create, update, delete, list: if request.auth != null;
+    }
+    
+    // Global notifications collection rules (for system-wide notifications)
+    match /notifications/{notificationId} {
+      // Allow read, create, update, delete, list if user is authenticated
+      allow read, create, update, delete, list: if request.auth != null;
+    }
+  }
+}
